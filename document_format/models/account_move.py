@@ -1,8 +1,7 @@
 from collections import OrderedDict
 
-from odoo import api, models, _
+from odoo import api, models
 from odoo.tools import float_is_zero
-from odoo.tools.misc import formatLang, format_date, get_lang
 
 
 class AccountMove(models.Model):
@@ -25,11 +24,13 @@ class AccountMove(models.Model):
                 key = (move.picking_id, line)
                 picking_dict.setdefault(key, 0)
                 qty = 0
+                # En Odoo 18, quantity_done se renombró a qty_done
+                qty_done = move.qty_done if hasattr(move, 'qty_done') else move.quantity_done
                 if move.location_id.usage == "customer":
-                    qty = -move.quantity_done * sign
+                    qty = -qty_done * sign
                     has_returned_qty = True
                 elif move.location_dest_id.usage == "customer":
-                    qty = move.quantity_done * sign
+                    qty = qty_done * sign
                 picking_dict[key] += qty
                 remaining_qty -= qty
             if not line.move_line_ids and line.sale_line_ids:

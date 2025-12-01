@@ -1,7 +1,7 @@
 {
     "name": "Document Format",
     "summary": """Formato Factura agrupada""",
-    "version": "18.0",
+    "version": "18.0.1.0.0",
     "description": """Formato de Factura agrupada""",
     "author": "Dario Cruz Mauro, Daniel Dominguez, Manuel Calero Solis",
     "company": "Xtendoo",
@@ -15,12 +15,13 @@
         "stock_picking_report_valued",
         "product",
         "account",
-        "account_invoice_report_due_list",
         "account_payment_partner",
         "mail",
         "contacts",
     ],
     "data": [
+        "data/paper_format_label.xml",
+        "data/group_invoice_email_template.xml",
         "views/invoice/invoice_gruped_by_picking.xml",
         "views/invoice/account_tax_template.xml",
     ],
