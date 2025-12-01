@@ -1,7 +1,7 @@
 {
     "name": "Document Format",
     "summary": """Formato Factura agrupada""",
-    "version": "16.1.0.0",
+    "version": "18.0",
     "description": """Formato de Factura agrupada""",
     "author": "Dario Cruz Mauro, Daniel Dominguez, Manuel Calero Solis",
     "company": "Xtendoo",
